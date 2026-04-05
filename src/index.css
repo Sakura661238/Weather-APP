@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+  --color-background: var(--background);
+  --color-on-background: var(--on-background);
+  --color-surface: var(--surface);
+  --color-on-surface: var(--on-surface);
+  --color-surface-variant: var(--surface-variant);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-on-secondary-fixed-variant: var(--on-secondary-fixed-variant);
+  --color-on-tertiary-fixed-variant: var(--on-tertiary-fixed-variant);
+  --color-on-primary-fixed: var(--on-primary-fixed);
+  --color-on-primary-fixed-variant: var(--on-primary-fixed-variant);
+  --color-on-tertiary-fixed: var(--on-tertiary-fixed);
+  --color-secondary-fixed-dim: var(--secondary-fixed-dim);
+  --color-surface-dim: var(--surface-dim);
+  --color-tertiary-fixed-dim: var(--tertiary-fixed-dim);
+  --color-inverse-primary: var(--inverse-primary);
+  --color-surface-tint: var(--surface-tint);
+  --color-primary-fixed: var(--primary-fixed);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-secondary-fixed: var(--secondary-fixed);
+  --color-surface-bright: var(--surface-bright);
+  --color-tertiary-fixed: var(--tertiary-fixed);
+  --color-on-secondary-fixed: var(--on-secondary-fixed);
+  --color-primary-fixed-dim: var(--primary-fixed-dim);
+  --color-error-dim: var(--error-dim);
+  --color-tertiary-dim: var(--tertiary-dim);
+  --color-primary-dim: var(--primary-dim);
+
+  --font-headline: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+}
+
+:root {
+  --primary: #006399;
+  --on-primary: #ffffff;
+  --primary-container: #cde5ff;
+  --on-primary-container: #001d32;
+  --secondary: #7f5600;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffdeae;
+  --on-secondary-container: #281800;
+  --tertiary: #516161;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #d4e6e5;
+  --on-tertiary-container: #0e1e1e;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+  --background: #f5fafc;
+  --on-background: #171c1e;
+  --surface: #f5fafc;
+  --on-surface: #171c1e;
+  --surface-variant: #dee3e5;
+  --on-surface-variant: #3f484c;
+  --outline: #6f787d;
+  --outline-variant: #bfc8cd;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eff4f6;
+  --surface-container: #eaeff1;
+  --surface-container-high: #e4e9eb;
+  --surface-container-highest: #dee3e5;
+  --inverse-on-surface: #ecf2f4;
+  --on-secondary-fixed-variant: #604100;
+  --on-tertiary-fixed-variant: #3a4a49;
+  --on-primary-fixed: #001d32;
+  --on-primary-fixed-variant: #004b74;
+  --on-tertiary-fixed: #0e1e1e;
+  --secondary-fixed-dim: #ffba3f;
+  --surface-dim: #d6dbdd;
+  --tertiary-fixed-dim: #b8cac9;
+  --inverse-primary: #94ccff;
+  --surface-tint: #006399;
+  --primary-fixed: #cde5ff;
+  --inverse-surface: #2c3133;
+  --secondary-fixed: #ffdeae;
+  --surface-bright: #f5fafc;
+  --tertiary-fixed: #d4e6e5;
+  --on-secondary-fixed: #281800;
+  --primary-fixed-dim: #94ccff;
+  --error-dim: #d7383b;
+  --tertiary-dim: #9c48ea;
+  --primary-dim: #4da0ff;
+}
+
+.dark {
+  --primary: #74b1ff;
+  --on-primary: #002f59;
+  --primary-container: #54a3ff;
+  --on-primary-container: #002345;
+  --secondary: #feb700;
+  --on-secondary: #533a00;
+  --secondary-container: #7c5800;
+  --on-secondary-container: #fff6ee;
+  --tertiary: #c180ff;
+  --on-tertiary: #33005b;
+  --tertiary-container: #af5cfe;
+  --on-tertiary-container: #000000;
+  --error: #ff716c;
+  --on-error: #490006;
+  --error-container: #9f0519;
+  --on-error-container: #ffa8a3;
+  --background: #020a2f;
+  --on-background: #e1e4ff;
+  --surface: #020a2f;
+  --on-surface: #e1e4ff;
+  --surface-variant: #132156;
+  --on-surface-variant: #a0a9d5;
+  --outline: #6b739d;
+  --outline-variant: #3d466c;
+  --surface-container-lowest: #000000;
+  --surface-container-low: #040f38;
+  --surface-container: #081542;
+  --surface-container-high: #0e1b4c;
+  --surface-container-highest: #132156;
+  --inverse-on-surface: #4a537a;
+  --on-secondary-fixed-variant: #6b4b00;
+  --on-tertiary-fixed-variant: #560094;
+  --on-primary-fixed: #000000;
+  --on-primary-fixed-variant: #002d55;
+  --on-tertiary-fixed: #270048;
+  --secondary-fixed-dim: #feb700;
+  --surface-dim: #020a2f;
+  --tertiary-fixed-dim: #c488ff;
+  --inverse-primary: #0060ac;
+  --surface-tint: #74b1ff;
+  --primary-fixed: #54a3ff;
+  --inverse-surface: #fbf8ff;
+  --secondary-fixed: #ffc965;
+  --surface-bright: #182760;
+  --tertiary-fixed: #ce9bff;
+  --on-secondary-fixed: #463000;
+  --primary-fixed-dim: #3796f8;
+  --error-dim: #d7383b;
+  --tertiary-dim: #9c48ea;
+  --primary-dim: #4da0ff;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.hide-scrollbar::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar, .no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
