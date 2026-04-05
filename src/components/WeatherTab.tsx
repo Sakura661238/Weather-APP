@@ -9,7 +9,11 @@ interface Props {
 
 export default function WeatherTab({ setCurrentTab, theme, weatherData }: Props) {
   const locationName = weatherData?.location?.name || '定位中...';
-  const { currentWeather, airQuality, forecast24h, forecast7d } = weatherData || {};
+  const { currentWeather, airQuality, forecast24h, forecast7d, geoStatus } = weatherData || {};
+
+  // GPS status indicator
+  const showGpsWarning = geoStatus?.attempted && !geoStatus?.success && geoStatus?.errorType === 'PERMISSION_DENIED';
+  const isIpLocation = geoStatus?.attempted && !geoStatus?.success;
 
   const temp = currentWeather?.temp || '--';
   const text = currentWeather?.text || '--';
@@ -36,7 +40,7 @@ export default function WeatherTab({ setCurrentTab, theme, weatherData }: Props)
         <span className="material-symbols-outlined text-[4rem] text-error mb-4">error</span>
         <h2 className="text-xl font-bold mb-2">出错了</h2>
         <p className="text-center opacity-80 mb-6">{weatherData.error}</p>
-        <button 
+        <button
           className="px-6 py-2 bg-primary text-on-primary rounded-full font-medium"
           onClick={() => window.location.reload()}
         >
@@ -55,6 +59,16 @@ export default function WeatherTab({ setCurrentTab, theme, weatherData }: Props)
           <div className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
             <span className="material-symbols-outlined text-blue-200">location_on</span>
             <h1 className="text-[1.5rem] font-medium tracking-tight font-headline">{locationName}</h1>
+            {isIpLocation && (
+              <span className="text-xs bg-yellow-500/20 text-yellow-300 px-2 py-1 rounded-full" title="当前使用IP定位（可能不准确），允许浏览器位置权限可获取精确GPS定位">
+                IP定位
+              </span>
+            )}
+            {showGpsWarning && (
+              <span className="animate-pulse text-xs bg-red-500/20 text-red-300 px-2 py-1 rounded-full" title="GPS权限被拒绝">
+                ⚠️ GPS被拒
+              </span>
+            )}
           </div>
           <div className="flex items-center gap-4">
             <button className="hover:opacity-80 transition-opacity active:scale-95 duration-200">

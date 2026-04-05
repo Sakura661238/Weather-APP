@@ -85,8 +85,8 @@ async function startServer() {
     try {
       const { location } = req.query;
       if (!location) return res.status(400).json({ error: 'Location is required' });
-      
-      const data = await fetchQWeather('/v7/weather/now', { location });
+
+      const data = await fetchQWeather('/v7/weather/now', { location, lang: 'zh' });
       res.json(data);
     } catch (error: any) {
       console.error('Weather API Error:', error.message);
@@ -111,8 +111,8 @@ async function startServer() {
     try {
       const { location } = req.query;
       if (!location) return res.status(400).json({ error: 'Location is required' });
-      
-      const data = await fetchQWeather('/v7/weather/7d', { location });
+
+      const data = await fetchQWeather('/v7/weather/7d', { location, lang: 'zh' });
       res.json(data);
     } catch (error: any) {
       console.error('Forecast API Error:', error.message);
@@ -124,8 +124,8 @@ async function startServer() {
     try {
       const { location } = req.query;
       if (!location) return res.status(400).json({ error: 'Location is required' });
-      
-      const data = await fetchQWeather('/v7/weather/24h', { location });
+
+      const data = await fetchQWeather('/v7/weather/24h', { location, lang: 'zh' });
       res.json(data);
     } catch (error: any) {
       console.error('Hourly Forecast API Error:', error.message);
@@ -137,9 +137,8 @@ async function startServer() {
     try {
       const { location } = req.query;
       if (!location) return res.status(400).json({ error: 'Location is required' });
-      
-      // type=0 means all indices
-      const data = await fetchQWeather('/v7/indices/1d', { location, type: '0' });
+
+      const data = await fetchQWeather('/v7/indices/1d', { location, type: '0', lang: 'zh' });
       res.json(data);
     } catch (error: any) {
       console.error('Indices API Error:', error.message);
@@ -151,27 +150,11 @@ async function startServer() {
     try {
       const { location } = req.query;
       if (!location) return res.status(400).json({ error: 'Location is required' });
-      
-      if (!API_KEY) {
-        throw new Error('QWEATHER_API_KEY is not set in environment variables');
-      }
 
-      const params = new URLSearchParams({
-        location: location as string,
-        key: API_KEY,
-      });
-      
-      const url = `https://geoapi.qweather.com/v2/city/lookup?${params.toString()}`;
-      console.log(`Fetching: ${url}`);
-      
-      const response = await fetch(url);
-      if (!response.ok) {
-        if (response.status === 401) {
-          throw new Error('Invalid QWEATHER_API_KEY');
-        }
-        throw new Error(`API Error: ${response.status} ${response.statusText}`);
-      }
-      const data = await response.json();
+      // Use user's API Host with correct endpoint path /geo/v2/city/lookup
+      // Add lang=zh for Chinese city names
+      const data = await fetchQWeather('/geo/v2/city/lookup', { location, lang: 'zh' });
+      console.log('City lookup result:', JSON.stringify(data, null, 2));
       res.json(data);
     } catch (error: any) {
       console.error('City Lookup API Error:', error.message);
